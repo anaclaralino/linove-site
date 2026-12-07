@@ -800,3 +800,17 @@ main > section.secao { border-top-color: rgba(232, 232, 232, 0.16); }
 #gaveta.aberta { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
 #gaveta .gaveta__topo { border-radius: 18px 18px 0 0; }
 @media (max-width: 480px) { #gaveta { width: 96vw; border-radius: 14px; } }
+
+/* Carrinho em retângulo: itens + frete à esquerda, resumo e envio à direita */
+#gaveta .gaveta__corpo { display: flex; flex-direction: column; flex: 1 0 auto; }
+#gaveta, #gaveta .gaveta__esq, #gaveta .gaveta__rodape { scrollbar-width: thin; scrollbar-color: #3a3a40 transparent; }
+@media (min-width: 860px) {
+  #gaveta { width: min(94vw, 1020px); max-height: 88vh; max-height: 88dvh; overflow: hidden; }
+  #gaveta .gaveta__corpo { flex-direction: row; flex: 1; min-height: 0; }
+  #gaveta .gaveta__esq { flex: 1.1 1 0; min-width: 0; overflow-y: auto; padding: 0 28px 20px; }
+  #gaveta .gaveta__lista { flex: none; overflow: visible; padding: 16px 0 8px; }
+  #gaveta .gaveta__rodape { flex: 1 1 0; min-width: 0; overflow-y: auto; border-top: 0; border-left: 1px solid var(--cor-borda); align-content: start; padding: 24px 28px; }
+}
+#gaveta .gaveta__esq { padding: 0 24px 8px; }
+#gaveta .gaveta__lista { padding: 16px 0 8px; min-height: 0; }
+#gaveta .gaveta__esq .frete { border-top: 0; }
