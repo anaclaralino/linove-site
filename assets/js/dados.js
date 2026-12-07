@@ -12,7 +12,7 @@
     nomeLoja: 'LINOVÉ',
     descontoPix: 5,
     parcelas: 3,
-    freteApi: '',          // URL da função api/frete (ex.: https://seusite.vercel.app/api/frete)
+     freteApi: '/api/frete',          // URL da função api/frete (ex.: https://seusite.vercel.app/api/frete)
     freteGratisAcima: 299,
     aviso: { ativo: false, texto: '' },
     beneficios: null
