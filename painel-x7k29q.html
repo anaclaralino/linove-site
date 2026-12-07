@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel da loja — LINOVÉ</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <!-- Entrar: só o dono (e-mail e senha do sistema de vendas) consegue salvar alguma coisa -->
+  <main class="login" id="tela-login">
+    <form class="login__caixa" id="form-login" novalidate>
+      <a href="index.html" class="navbar__logo"><img src="assets/images/logo-header.png" alt="LINOVÉ" width="847" height="155"></a>
+      <h1 class="login__titulo">Área da loja</h1>
+      <label class="campo" for="email">E-mail
+        <input class="campo__entrada" type="email" id="email" autocomplete="username" maxlength="120" required>
+      </label>
+      <label class="campo" for="senha">Senha
+        <input class="campo__entrada" type="password" id="senha" autocomplete="current-password" maxlength="60" required>
+      </label>
+      <p class="erro" id="erro-login" role="alert"></p>
+      <button type="submit" class="botao botao--primario botao--bloco" id="botao-entrar">Entrar</button>
+    </form>
+  </main>
+
+  <div class="container" id="tela-painel" hidden>
+    <header class="admin__topo">
+      <a href="index.html" class="navbar__logo">LINOVÉ <small class="admin__legenda">painel</small></a>
+      <div class="admin__acoes-topo">
+        <a href="index.html" class="botao botao--contorno">Ver loja</a>
+        <button class="botao botao--perigo" id="sair">Sair</button>
+      </div>
+    </header>
+
+    <div class="painel painel--aviso">
+      <h2 class="painel__titulo">Produtos, fotos e estoque</h2>
+      <p class="admin__texto">Continuam no sistema de vendas: <strong>Produtos → etapa Site</strong>. Aqui você muda os textos e as regras da loja, e vale para todo mundo na hora que salvar.</p>
+    </div>
+
+    <form class="admin__form" id="form-config" novalidate>
+      <section class="painel">
+        <h2 class="painel__titulo">Aviso no topo do site</h2>
+        <label class="marcas"><input type="checkbox" id="aviso-ativo"> Mostrar aviso</label>
+        <label class="campo" for="aviso-texto">Texto (ex.: Frete grátis neste fim de semana)
+          <input class="campo__entrada" id="aviso-texto" maxlength="120">
+        </label>
+      </section>
+
+      <section class="painel">
+        <h2 class="painel__titulo">Pagamento</h2>
+        <div class="campo-linha">
+          <label class="campo" for="desconto-pix">Desconto no Pix (%)
+            <input class="campo__entrada" type="number" id="desconto-pix" min="0" max="50" step="0.5">
+          </label>
+          <label class="campo" for="parcelas">Parcelas no cartão (máx.)
+            <input class="campo__entrada" type="number" id="parcelas" min="1" max="12" step="1">
+          </label>
+        </div>
+      </section>
+
+      <section class="painel">
+        <h2 class="painel__titulo">WhatsApp</h2>
+        <label class="campo" for="whatsapp-ne">Norte e Nordeste (55 + DDD + número)
+          <input class="campo__entrada" id="whatsapp-ne" inputmode="numeric" maxlength="15" placeholder="5585999802312">
+        </label>
+        <label class="campo" for="whatsapp-sul">Centro-Oeste, Sudeste e Sul
+          <input class="campo__entrada" id="whatsapp-sul" inputmode="numeric" maxlength="15" placeholder="5511961569828">
+        </label>
+      </section>
+
+      <section class="painel">
+        <h2 class="painel__titulo">Faixa de benefícios</h2>
+        <div id="lista-beneficios" class="admin__beneficios"></div>
+      </section>
+
+      <p class="erro" id="erro-form" role="alert"></p>
+      <button type="submit" class="botao botao--primario" id="botao-salvar">Salvar alterações</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

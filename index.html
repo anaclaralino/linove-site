@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINOVÉ — Moda. Atitude. Identidade.</title>
+  <meta name="description" content="LINOVÉ: marca independente de moda urbana com referências streetwear, Y2K e dark. Camisetas oversized unissex com estampas autorais.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="canonical" href="https://seusite.com.br/">
+  <meta property="og:title" content="LINOVÉ — Moda urbana autoral">
+  <meta property="og:description" content="Vista sua identidade. Expresse sua essência.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="LINOVÉ">
+  <meta name="copyright" content="© LINOVÉ. Todos os direitos reservados.">
+  <meta name="theme-color" content="#0a0908">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ClothingStore","name":"LINOVÉ","description":"Marca independente de moda urbana","address":{"@type":"PostalAddress","addressCountry":"BR"}}
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar__conteudo">
+      <span>FRETE GRÁTIS ACIMA DE R$ 299 PARA TODO O BRASIL</span>
+      <span class="topbar__direita"><a href="mailto:contato@seusite.com.br">contato@seusite.com.br</a><a href="https://instagram.com/linove_of" target="_blank" rel="noopener noreferrer">@linove_of</a></span>
+    </div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <p class="aviso-topo" id="aviso-topo" role="status" hidden></p>
+    <div class="container navbar__conteudo">
+      <a href="#inicio" class="navbar__logo" aria-label="LINOVÉ — início"><img src="assets/images/logo-header.png" alt="LINOVÉ" width="847" height="155"></a>
+      <form class="busca" id="form-busca" role="search">
+        <label for="campo-busca" class="sr-only">Buscar produtos</label>
+        <input type="search" id="campo-busca" placeholder="Buscar camisetas..." maxlength="60" autocomplete="off">
+        <button type="submit" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+      </form>
+      <div class="navbar__acoes">
+        <button class="icone-botao" id="abrir-favoritos" aria-label="Meus favoritos">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"/></svg>
+          <span class="icone-botao__contador" id="contador-favoritos">0</span>
+        </button>
+        <button class="navbar__carrinho" id="abrir-carrinho" aria-label="Abrir carrinho">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7zM9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="navbar__contador" id="contador-carrinho">0</span>
+        </button>
+        <button class="navbar__hamburguer" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="menu-principal" id="menu-principal" aria-label="Navegação principal">
+      <div class="container menu-principal__lista">
+        <a href="#lancamentos">Lançamentos</a>
+        <div class="menu-produtos" id="menu-produtos">
+          <button type="button" class="menu-produtos__botao" id="botao-produtos" aria-expanded="false" aria-controls="painel-produtos">Produtos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="menu-produtos__painel" id="painel-produtos" hidden>
+            <div id="conteudo-produtos"></div>
+          </div>
+        </div>
+        <a href="#mais-vendidos">Destaques</a>
+        <a href="#ofertas" id="link-ofertas">Ofertas</a>
+        <a href="#identidade">Nossa identidade</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero__brilho"></div>
+      
+      <div class="container">
+        <span class="adesivo adesivo--1" aria-hidden="true">OVERSIZED</span>
+        <span class="adesivo adesivo--2" aria-hidden="true">UNISSEX</span>
+        <span class="adesivo adesivo--3" aria-hidden="true">Y2K ✦ DARK</span>
+        <img class="hero__logo" src="assets/images/logo-linove.png" alt="" aria-hidden="true" width="1401" height="1009">
+        <div class="hero__conteudo">
+          <h1 class="hero__titulo">Vista sua <em>identidade</em>.</h1>
+          <p class="hero__subtitulo">Moda. Atitude. Identidade. Expresse sua essência com camisetas oversized que unem streetwear, Y2K e dark aesthetic.</p>
+          <div class="hero__acoes">
+            <a href="#lancamentos" class="botao botao--primario">Ver lançamentos</a>
+            <a href="#identidade" class="botao botao--contorno">Nossa identidade</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Benefícios">
+      <ul class="faixa-beneficios fade-in">
+        <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.500 1.500 0 1 0 0-.1M17 19a1.500 1.500 0 1 0 0-.1"/></svg><div><strong data-beneficio-titulo="0">Envio para todo o Brasil</strong><span data-beneficio-sub="0">Frete grátis acima de R$ 299</span></div></li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><strong data-beneficio-titulo="1">Parcele em até 3x</strong><span data-beneficio-sub="1">Sem juros no cartão</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 3l2.500 5.500L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.500-.5z"/></svg><div><strong data-beneficio-titulo="2">5% off no Pix</strong><span data-beneficio-sub="2">Pagamento à vista</span></div></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.500-2.500A5 5 0 1 0 17 14"/></svg><div><strong data-beneficio-titulo="3">Primeira troca grátis</strong><span data-beneficio-sub="3">Em até 7 dias</span></div></li>
+      </ul>
+    </section>
+
+<div class="marquee" aria-hidden="true">
+      <div class="marquee__trilha">
+        <span>LINOVÉ</span><i>✦</i><span>OVERSIZED</span><i>✦</i><span>UNISSEX</span><i>✦</i><span>Y2K</span><i>✦</i><span>DARK</span><i>✦</i><span>VISTA SUA IDENTIDADE</span><i>✦</i>
+        <span>LINOVÉ</span><i>✦</i><span>OVERSIZED</span><i>✦</i><span>UNISSEX</span><i>✦</i><span>Y2K</span><i>✦</i><span>DARK</span><i>✦</i><span>VISTA SUA IDENTIDADE</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="secao secao--compacta" id="resultados" hidden>
+      <div class="container">
+        <div class="secao__cabecalho">
+          <h2 class="secao__titulo" id="titulo-resultados">Resultados</h2>
+          <button class="filtro" id="limpar-busca">Limpar</button>
+        </div>
+        <div class="grade" id="grade-resultados" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="secao secao--compacta" id="lancamentos">
+      <div class="container">
+        <div class="secao__cabecalho">
+          <div><span class="secao__rotulo">Novidades</span><h2 class="secao__titulo">Últimos lançamentos</h2></div>
+          <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tamanho">
+            <div id="filtros-tamanho" style="display:contents"></div>
+          </div>
+        </div>
+        <div class="grade" id="grade-lancamentos"></div>
+      </div>
+    </section>
+
+    <section class="secao secao--compacta" id="todos">
+      <div class="container">
+        <div class="secao__cabecalho">
+          <div><span class="secao__rotulo">Catálogo</span><h2 class="secao__titulo">Todos os produtos</h2></div>
+          <label class="catalogo__ordem">Ordenar por
+            <select class="ordenar" id="ordem-catalogo">
+              <option value="vendidos">Mais vendidos</option>
+              <option value="lancamentos">Lançamentos</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="nome">Nome (A–Z)</option>
+            </select>
+          </label>
+        </div>
+        <div class="catalogo">
+          <details class="catalogo__filtros" id="filtros-catalogo" open>
+            <summary>Filtrar por</summary>
+            <div id="painel-filtros"></div>
+            <button type="button" class="catalogo__limpar" data-limpar-filtros>Limpar filtros</button>
+          </details>
+          <div class="catalogo__lista">
+            <p class="catalogo__contagem" id="contagem-catalogo" aria-live="polite"></p>
+            <div class="grade" id="grade-todos"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--compacta" id="categorias" hidden>
+      <div class="container">
+        <div class="secao__cabecalho"><div><span class="secao__rotulo">Escolha por peça</span><h2 class="secao__titulo">Compre por categoria</h2></div></div>
+        <div class="categorias-grade" id="grade-categorias"></div>
+      </div>
+    </section>
+
+    <section class="faixa-promo" aria-label="Destaque">
+      <div class="container faixa-promo__conteudo">
+        <p class="faixa-promo__texto">Não é apenas sobre vestir.<br>É sobre expressar quem você é.</p>
+        <a href="https://instagram.com/linove_of" target="_blank" rel="noopener noreferrer" class="botao botao--contorno">Siga a LINOVÉ</a>
+      </div>
+    </section>
+
+    <section class="secao secao--compacta" id="mais-vendidos">
+      <div class="container">
+        <div class="secao__cabecalho"><div><span class="secao__rotulo">Em evidência</span><h2 class="secao__titulo">Destaques</h2></div></div>
+        <div class="vitrine-destaques" id="grade-vendidos"></div>
+      </div>
+    </section>
+
+    <section class="secao secao--compacta" id="ofertas" hidden>
+      <div class="container">
+        <div class="secao__cabecalho"><div><span class="secao__rotulo">Preço especial</span><h2 class="secao__titulo">Ofertas</h2></div></div>
+        <div class="grade" id="grade-ofertas"></div>
+      </div>
+    </section>
+
+
+<div class="marquee marquee--contorno marquee--reverso" aria-hidden="true">
+      <div class="marquee__trilha">
+        <span>LINOVÉ</span><i>✦</i><span>OVERSIZED</span><i>✦</i><span>UNISSEX</span><i>✦</i><span>Y2K</span><i>✦</i><span>DARK</span><i>✦</i><span>VISTA SUA IDENTIDADE</span><i>✦</i>
+        <span>LINOVÉ</span><i>✦</i><span>OVERSIZED</span><i>✦</i><span>UNISSEX</span><i>✦</i><span>Y2K</span><i>✦</i><span>DARK</span><i>✦</i><span>VISTA SUA IDENTIDADE</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="secao" id="identidade">
+      <div class="container">
+        <span class="secao__rotulo">Nossa identidade</span>
+        <h2 class="secao__titulo fade-in">Estilo não tem<br>regras.</h2>
+        <p class="texto-longo fade-in">A LINOVÉ é uma marca independente de moda urbana que combina referências streetwear, Y2K e dark aesthetic para criar peças com personalidade. Transformamos roupas em formas de expressão, unindo atitude, autenticidade e identidade visual. Cada pessoa tem sua própria maneira de se expressar — e a LINOVÉ existe para acompanhar essa liberdade.</p>
+        <div class="beneficios fade-in">
+          <div class="beneficio"><h3 class="beneficio__titulo">Streetwear com personalidade</h3><p class="beneficio__texto">Peças pensadas para quem foge do convencional.</p></div>
+          <div class="beneficio"><h3 class="beneficio__titulo">Y2K &amp; dark</h3><p class="beneficio__texto">Influências que misturam nostalgia e sombra.</p></div>
+          <div class="beneficio"><h3 class="beneficio__titulo">Oversized</h3><p class="beneficio__texto">Modelagem ampla, confortável e cheia de presença.</p></div>
+          <div class="beneficio"><h3 class="beneficio__titulo">Estampas autorais</h3><p class="beneficio__texto">Elementos urbanos, góticos, românticos e celestiais.</p></div>
+          <div class="beneficio"><h3 class="beneficio__titulo">Moda unissex</h3><p class="beneficio__texto">Sem rótulos, sem limites.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="contato">
+      <div class="container">
+        <div class="cta fade-in">
+          <h2 class="cta__titulo">Entra pra lista.<br>Próximos drops em primeira mão.</h2>
+          <form class="cta__form" id="form-newsletter" novalidate>
+            <label for="nome-newsletter" class="sr-only">Nome</label>
+            <input type="text" id="nome-newsletter" placeholder="Seu nome" maxlength="60" autocomplete="name">
+            <label for="email-newsletter" class="sr-only">E-mail</label>
+            <input type="email" id="email-newsletter" placeholder="Seu melhor e-mail" maxlength="120" autocomplete="email" required>
+            <button type="submit" class="botao">Quero entrar</button>
+            <label class="cta__lgpd">
+              <input type="checkbox" id="lgpd-newsletter" required>
+              <span>Concordo com a <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a> e autorizo o uso dos meus dados para novidades.</span>
+            </label>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grade">
+        <div>
+          <a href="#inicio" class="navbar__logo"><img src="assets/images/logo-header.png" alt="LINOVÉ" width="847" height="155"></a>
+          <p class="rodape__texto">Moda. Atitude. Identidade. Vista sua identidade, expresse sua essência.</p>
+        </div>
+        <div>
+          <h3 class="rodape__titulo">Loja</h3>
+          <ul><li><a href="#lancamentos">Lançamentos</a></li><li><a href="#mais-vendidos">Destaques</a></li><li><a href="#identidade">Nossa identidade</a></li></ul>
+        </div>
+        <div>
+          <h3 class="rodape__titulo">Atendimento</h3>
+          <ul><li><a href="#" id="link-whatsapp-rodape">WhatsApp</a></li><li><a href="https://instagram.com/linove_of" target="_blank" rel="noopener noreferrer">Instagram @linove_of</a></li><li>Trocas em até 7 dias</li></ul>
+        </div>
+        <div>
+          <h3 class="rodape__titulo">Institucional</h3>
+          <ul><li><a href="privacidade.html">Política de Privacidade</a></li></ul>
+        </div>
+      </div>
+      <div class="rodape__pagamento">
+        <span class="rodape__titulo">Formas de pagamento</span>
+        <ul class="rodape__bandeiras"><li>Pix</li><li>Dinheiro</li><li>Débito</li><li>Crédito à vista</li><li>Crédito parcelado</li></ul>
+      </div>
+      <div class="rodape__base">
+        <span><a class="acesso-oculto" href="painel-x7k29q.html" tabindex="-1" aria-label="©">©</a> <span id="ano-atual"></span> LINOVÉ. Todos os direitos reservados.</span>
+        <span>Desenvolvido por DevStart</span>
+        <p class="rodape__direitos">O nome, a logomarca, as estampas, as imagens e os textos deste site são propriedade da LINOVÉ. É proibida a reprodução, cópia ou uso comercial sem autorização prévia por escrito.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="atendimento" id="escolha-atendimento" role="dialog" aria-label="Escolha o atendimento" hidden>
+    <p class="atendimento__titulo">Falar no WhatsApp</p>
+    <p class="atendimento__texto">Escolha sua região (você pode trocar quando quiser):</p>
+    <button class="botao botao--primario botao--bloco" data-regiao="ne">Norte e Nordeste</button>
+    <button class="botao botao--contorno botao--bloco" data-regiao="sul">Centro-Oeste, Sudeste e Sul</button>
+  </div>
+  <a class="whatsapp-flutuante" id="whatsapp-flutuante" href="#" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 3.500A11.800 11.800 0 0 0 12 0C5.400 0 0 5.400 0 12c0 2.100.6 4.200 1.600 6L0 24l6.200-1.600A12 12 0 0 0 12 24c6.600 0 12-5.400 12-12 0-3.200-1.200-6.200-3.500-8.500zM12 22a10 10 0 0 1-5.100-1.400l-.4-.2-3.700 1 1-3.600-.2-.4A10 10 0 1 1 12 22zm5.500-7.500c-.3-.1-1.800-.9-2-1s-.5-.1-.7.100l-1 1.200c-.2.200-.4.200-.7.100a8.200 8.200 0 0 1-4-3.500c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500 1.900.8 2.600.9 3.600.7.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <div class="sobreposicao" id="sobreposicao"></div>
+
+  <aside class="gaveta" id="gaveta" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="gaveta__topo">
+      <h2 class="gaveta__titulo">Seu carrinho</h2>
+      <button class="gaveta__fechar" data-fechar aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="gaveta__lista" id="lista-carrinho"></div>
+    <div class="gaveta__rodape">
+      <div class="frete" id="frete-carrinho">
+        <label class="frete__rotulo" for="cep-carrinho">Calcular frete</label>
+        <div class="frete__linha">
+          <input class="campo__entrada" id="cep-carrinho" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="CEP: 00000-000">
+          <button class="botao botao--contorno" id="calcular-frete" type="button">Calcular</button>
+        </div>
+        <div class="frete__resultado" id="frete-resultado" aria-live="polite"></div>
+      </div>
+      <div class="gaveta__linha"><span>Subtotal</span><span id="subtotal-carrinho">R$ 0,00</span></div>
+      <div class="gaveta__linha"><span>Frete</span><span id="valor-frete">—</span></div>
+      <div class="gaveta__total"><span>Total</span><span id="total-carrinho">R$ 0,00</span></div>
+      <label class="campo" for="nome-carrinho" style="text-align:left">Seu nome <small>(opcional)</small>
+        <input class="campo__entrada" id="nome-carrinho" maxlength="80" autocomplete="name" placeholder="Como te chamamos?">
+      </label>
+      <label class="campo" for="regiao-carrinho" style="text-align:left">Sua região (define o WhatsApp de atendimento)
+        <select class="campo__entrada" id="regiao-carrinho"><option value="">Selecione...</option><option value="ne">Norte e Nordeste</option><option value="sul">Centro-Oeste, Sudeste e Sul</option></select>
+      </label>
+      <button class="botao botao--primario botao--bloco" id="finalizar-whatsapp">Finalizar pelo WhatsApp</button>
+      <button class="item-carrinho__remover" id="limpar-carrinho">Esvaziar carrinho</button>
+    </div>
+  </aside>
+
+  <aside class="gaveta" id="gaveta-favoritos" aria-label="Favoritos" aria-hidden="true">
+    <div class="gaveta__topo">
+      <h2 class="gaveta__titulo">Favoritos</h2>
+      <button class="gaveta__fechar" data-fechar aria-label="Fechar favoritos">✕</button>
+    </div>
+    <div class="gaveta__lista" id="lista-favoritos"></div>
+  </aside>
+
+  <div class="modal" id="modal-produto" role="dialog" aria-modal="true" aria-label="Visualização rápida" hidden>
+    <div class="modal__caixa" id="conteudo-modal"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="cookies" id="banner-cookies" role="dialog" aria-label="Aviso de cookies">
+    <span>Usamos cookies para melhorar sua experiência. Veja a <a href="privacidade.html">Política de Privacidade</a>.</span>
+    <div class="cookies__acoes">
+      <button class="botao botao--contorno" id="recusar-cookies">Recusar</button>
+      <button class="botao botao--primario" id="aceitar-cookies">Aceitar</button>
+    </div>
+  </div>
+
+  <script src="assets/js/dados.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="assets/js/firebase-config.js" defer></script>
+  <script src="assets/js/vitrine.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
