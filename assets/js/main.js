@@ -409,8 +409,8 @@
   async function calcularFrete() {
     const cep = $('cep-carrinho').value.replace(/\D/g, '');
     const saida = $('frete-resultado');
-    if (cep.length !== 8) { saida.textContent = 'Digite um CEP com 8 números.'; return; }
-    if (!estado.carrinho.length) { saida.textContent = 'Adicione uma peça ao carrinho primeiro.'; return; }
+    if (cep.length !== 8) { estado.frete = null; renderizarTotais(); saida.textContent = 'Digite um CEP com 8 números.'; return; }
+    if (!estado.carrinho.length) { estado.frete = null; renderizarTotais(); saida.textContent = 'Adicione uma peça ao carrinho primeiro.'; return; }
     saida.textContent = 'Calculando…';
     try { localStorage.setItem(CHAVE_CEP, cep); } catch (e) { /* ignora */ }
     const assinatura = assinaturaCarrinho();
@@ -575,7 +575,11 @@
     $('limpar-carrinho').addEventListener('click', () => { estado.carrinho = []; gravarLista(CHAVE_CARRINHO, []); renderizarCarrinho(); });
     $('finalizar-whatsapp').addEventListener('click', finalizarPeloWhatsapp);
     $('calcular-frete').addEventListener('click', calcularFrete);
-    $('cep-carrinho').addEventListener('input', (e) => { e.target.value = formatarCep(e.target.value); });
+    $('cep-carrinho').addEventListener('input', (e) => {
+      e.target.value = formatarCep(e.target.value);
+      /* CEP mudou: o frete antigo não vale mais */
+      if (estado.frete && e.target.value.replace(/\D/g, '') !== estado.frete.cep) { estado.frete = null; renderizarFrete(); }
+    });
     $('cep-carrinho').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); calcularFrete(); } });
     $('frete-resultado').addEventListener('change', (e) => {
       if (e.target.name === 'frete-opcao' && estado.frete) { estado.frete.escolhida = Number(e.target.value); renderizarFrete(); }
