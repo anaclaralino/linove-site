@@ -789,3 +789,8 @@ main > section.secao { border-top-color: rgba(232, 232, 232, 0.16); }
 .frete__opcao span { flex: 1; } .frete__opcao small { display: block; color: var(--cor-texto-suave); }
 .frete__opcao:has(input:checked) { border-color: var(--cor-destaque-claro); background: rgba(140, 14, 46, .15); }
 .gaveta__linha { display: flex; justify-content: space-between; font-size: .88rem; color: var(--cor-texto-suave); padding: 3px 0; }
+
+/* Carrinho: a gaveta inteira rola em telas baixas e a lista de peças não some */
+.gaveta { overflow-y: auto; }
+.gaveta__topo { position: sticky; top: 0; z-index: 2; background: var(--cor-superficie); }
+.gaveta__lista { flex: 1 0 auto; overflow: visible; min-height: 130px; }
