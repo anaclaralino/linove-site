@@ -281,8 +281,9 @@
       <h2 class="gaveta__titulo">Seu carrinho</h2>
       <button class="gaveta__fechar" data-fechar aria-label="Fechar carrinho">✕</button>
     </div>
+    <div class="gaveta__corpo">
+    <div class="gaveta__esq">
     <div class="gaveta__lista" id="lista-carrinho"></div>
-    <div class="gaveta__rodape">
       <div class="frete" id="frete-carrinho">
         <label class="frete__rotulo" for="cep-carrinho">Calcular frete</label>
         <div class="frete__linha">
@@ -291,6 +292,8 @@
         </div>
         <div class="frete__resultado" id="frete-resultado" aria-live="polite"></div>
       </div>
+    </div>
+    <div class="gaveta__rodape">
       <div class="gaveta__linha"><span>Subtotal</span><span id="subtotal-carrinho">R$ 0,00</span></div>
       <div class="gaveta__linha"><span>Frete</span><span id="valor-frete">—</span></div>
       <div class="gaveta__total"><span>Total</span><span id="total-carrinho">R$ 0,00</span></div>
@@ -303,6 +306,7 @@
       <button class="botao botao--primario botao--bloco" id="finalizar-whatsapp">Finalizar pelo WhatsApp</button>
       <button class="item-carrinho__remover" id="limpar-carrinho">Esvaziar carrinho</button>
     </div>
+  </div>
   </aside>
 
   <aside class="gaveta" id="gaveta-favoritos" aria-label="Favoritos" aria-hidden="true">
