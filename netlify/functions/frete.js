@@ -63,15 +63,20 @@ exports.handler = async function (evento) {
     const dados = await resposta.json();
     if (!resposta.ok || !Array.isArray(dados)) return responder(502, { erro: 'Falha ao consultar o frete.' });
 
-    const opcoes = dados
+    const todas = dados
       .filter((s) => !s.error && Number(s.custom_price || s.price) > 0)
       .map((s) => ({
+        empresa: (s.company && s.company.name) || '',
         nome: ((s.company && s.company.name) ? s.company.name + ' ' : '') + s.name,
         preco: Number(s.custom_price || s.price),
         prazo: Number(s.custom_delivery_time || s.delivery_time) || null
       }))
+      .sort((a, b) => a.preco - b.preco);
+    /* Os Correios (PAC/SEDEX) sempre entram; das demais, só as 3 mais baratas */
+    const ehCorreios = (o) => /correios/i.test(o.empresa);
+    const opcoes = todas.filter(ehCorreios).concat(todas.filter((o) => !ehCorreios(o)).slice(0, 3))
       .sort((a, b) => a.preco - b.preco)
-      .slice(0, 4);
+      .map((o) => ({ nome: o.nome, preco: o.preco, prazo: o.prazo }));
     return responder(200, { opcoes });
   } catch (erro) {
     return responder(502, { erro: 'Falha ao consultar o frete.' });
