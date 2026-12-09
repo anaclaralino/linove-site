@@ -510,7 +510,9 @@
     const mensagem = 'Olá' + (nome ? ', sou ' + nome : '') + '! Quero fazer este pedido (#' + codigo + '):\n\n' + linhas.join('\n') + (entrega ? '\n\n' + entrega : '') + '\n\nTotal: ' + formatarPreco(totalCarrinho() + valorFrete());
     // Abre o WhatsApp antes (senão o navegador bloqueia o popup) e avisa o sistema em segundo plano.
     window.open(linkWhatsapp(mensagem, regiao), '_blank', 'noopener');
-    enviarPedido({ codigo: codigo, itens: estado.carrinho, cliente: nome, regiao: NOME_REGIAO[regiao] || '' }).catch(() => { /* o pedido segue pelo WhatsApp */ });
+    const escolhida = opcaoEscolhida();
+    const frete = escolhida ? { servico: escolhida.nome, valor: valorFrete(), prazo: escolhida.prazo, cep: estado.frete.cep } : null;
+    enviarPedido({ codigo: codigo, itens: estado.carrinho, cliente: nome, regiao: NOME_REGIAO[regiao] || '', frete: frete }).catch(() => { /* o pedido segue pelo WhatsApp */ });
   }
 
   /* ---------- Gavetas e modal ---------- */
@@ -688,6 +690,35 @@
       if (titulo && item.titulo) titulo.textContent = item.titulo;
       if (sub && item.sub) sub.textContent = item.sub;
     });
+    aplicarTextosInicio(config.textos || {});
+  }
+
+  /** Textos do início editados no sistema (tela Site). Só troca o que veio preenchido. */
+  function textoValido(valor, limite) {
+    return typeof valor === 'string' && valor.trim() ? valor.trim().slice(0, limite) : '';
+  }
+  function definirLinhas(elemento, linha1, linha2) {
+    if (!elemento || !linha1) return;
+    elemento.textContent = '';
+    elemento.appendChild(document.createTextNode(linha1));
+    if (linha2) { elemento.appendChild(document.createElement('br')); elemento.appendChild(document.createTextNode(linha2)); }
+  }
+  function aplicarTextosInicio(t) {
+    const heroInicio = textoValido(t.heroLinha1, 30);
+    const heroDestaque = textoValido(t.heroLinha2, 30);
+    const titulo = document.querySelector('.hero__titulo');
+    if (titulo && heroInicio && heroDestaque) {
+      titulo.textContent = '';
+      const destaque = document.createElement('em');
+      destaque.textContent = heroDestaque;
+      titulo.append(document.createTextNode(heroInicio + ' '), destaque, document.createTextNode('.'));
+    }
+    const subtitulo = textoValido(t.heroSubtitulo, 240);
+    if (subtitulo) document.querySelector('.hero__subtitulo').textContent = subtitulo;
+    definirLinhas(document.querySelector('#identidade .secao__titulo'), textoValido(t.identidadeLinha1, 30), textoValido(t.identidadeLinha2, 30));
+    const texto = textoValido(t.identidadeTexto, 600);
+    if (texto) document.querySelector('#identidade .texto-longo').textContent = texto;
+    definirLinhas(document.querySelector('.cta__titulo'), textoValido(t.ctaLinha1, 40), textoValido(t.ctaLinha2, 50));
   }
   async function carregarCatalogo() {
     estado.produtos = await carregarProdutos();
