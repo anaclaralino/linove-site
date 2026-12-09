@@ -95,10 +95,20 @@ async function listarVitrine() {
   return cartoes.sort((a, b) => Number(b.destaque) - Number(a.destaque) || Number(b.novo) - Number(a.novo));
 }
 
-/** Ajustes do dono (WhatsApp, Pix, parcelas, aviso, benefícios): vitrine/linove/config/site. */
+/** Ajustes do dono (WhatsApp, Pix, parcelas, aviso, benefícios): vitrine/linove/config/site.
+    Os textos do início ficam em config/textos e vão junto, na chave "textos". */
+async function lerDocumentoConfig(nome) {
+  try {
+    const doc = await banco.collection('vitrine').doc(LOJA_ID).collection('config').doc(nome).get();
+    return doc.exists ? doc.data() : {};
+  } catch (erro) {
+    return {};
+  }
+}
+
 async function lerConfigSite() {
-  const doc = await banco.collection('vitrine').doc(LOJA_ID).collection('config').doc('site').get();
-  return doc.exists ? doc.data() : {};
+  const [site, textos] = await Promise.all([lerDocumentoConfig('site'), lerDocumentoConfig('textos')]);
+  return { ...site, textos };
 }
 
 /* ---------- Pedido ---------- */
@@ -114,9 +124,20 @@ function itemDoPedido(item) {
   };
 }
 
-function enviarPedido({ codigo, itens, cliente, regiao }) {
+/** Frete escolhido pelo cliente no carrinho (opcional). */
+function freteDoPedido(frete) {
+  if (!frete || !Number.isFinite(Number(frete.valor))) return null;
+  return {
+    servico: String(frete.servico || '').slice(0, 60),
+    valor: Math.round(Math.max(Number(frete.valor), 0) * 100) / 100,
+    prazo: Math.max(parseInt(frete.prazo, 10) || 0, 0),
+    cep: String(frete.cep || '').replace(/\D/g, '').slice(0, 8),
+  };
+}
+
+function enviarPedido({ codigo, itens, cliente, regiao, frete }) {
   const lista = itens.slice(0, MAXIMO_ITENS).map(itemDoPedido);
-  return banco.collection('lojas').doc(LOJA_ID).collection('pedidosSite').add({
+  const pedido = {
     codigo,
     itens: lista,
     total: Math.round(lista.reduce((soma, i) => soma + i.precoUnitario * i.quantidade, 0) * 100) / 100,
@@ -125,7 +146,10 @@ function enviarPedido({ codigo, itens, cliente, regiao }) {
     status: 'novo',
     origem: 'site',
     criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
-  });
+  };
+  const entrega = freteDoPedido(frete);
+  if (entrega) pedido.frete = entrega;
+  return banco.collection('lojas').doc(LOJA_ID).collection('pedidosSite').add(pedido);
 }
 
 window.Loja.registrarVitrine({ listarVitrine, lerConfigSite, enviarPedido });
