@@ -814,3 +814,6 @@ main > section.secao { border-top-color: rgba(232, 232, 232, 0.16); }
 #gaveta .gaveta__esq { padding: 0 24px 8px; }
 #gaveta .gaveta__lista { padding: 16px 0 8px; min-height: 0; }
 #gaveta .gaveta__esq .frete { border-top: 0; }
+
+/* Formato das fotos definido no sistema de vendas */
+html[data-foto-proporcao] .produto__imagem { aspect-ratio: var(--foto-proporcao) !important; }
