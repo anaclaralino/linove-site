@@ -691,6 +691,16 @@
       if (sub && item.sub) sub.textContent = item.sub;
     });
     aplicarTextosInicio(config.textos || {});
+    aplicarProporcaoFotos(config.fotoProporcao);
+  }
+
+  /** Formato do quadro das fotos (escolhido no sistema). Valor desconhecido ou "auto" mantém o visual de fábrica. */
+  function aplicarProporcaoFotos(proporcao) {
+    const raiz = document.documentElement;
+    const valido = /^\d{1,2}:\d{1,2}$/.test(String(proporcao || ''));
+    if (!valido) { raiz.removeAttribute('data-foto-proporcao'); raiz.style.removeProperty('--foto-proporcao'); return; }
+    raiz.style.setProperty('--foto-proporcao', String(proporcao).replace(':', ' / '));
+    raiz.setAttribute('data-foto-proporcao', proporcao);
   }
 
   /** Textos do início editados no sistema (tela Site). Só troca o que veio preenchido. */
